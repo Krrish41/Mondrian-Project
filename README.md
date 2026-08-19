@@ -1,31 +1,44 @@
 # Mondrian Project
-> Recreation of the pic sold for 50.6 Million Dollars
 
-## Overview
-This project, **Mondrian-Project**, was developed to solve specific challenges or explore new technologies. It serves as a demonstration of coding practices and problem-solving skills.
+A CSS recreation of Piet Mondrian's "Composition with Red, Blue, and Yellow" — the iconic painting that sold for $50.3 million.
 
-## Highlights / Key Features
-- **Core Functionality**: Delivers on the primary objective defined in the project description.
-- **Clean Implementation**: Codebase structured for readability and maintenance.
+**Live Demo:** [https://krrish41.github.io/Mondrian-Project/](https://krrish41.github.io/Mondrian-Project/)
 
-## Getting Started / Installation
+## About
+
+This project recreates Mondrian's famous abstract geometric painting using pure HTML and CSS. It demonstrates:
+
+- CSS Grid for precise layout control
+- Absolute positioning for overlapping elements
+- Color matching to the original artwork
+- Responsive scaling
+
+## The Original
+
+"Composition with Red, Blue, and Yellow" (1930) by Piet Mondrian is a seminal work of De Stijl / Neoplasticism, characterized by:
+
+- Black grid lines
+- Primary colors (red, blue, yellow) plus white
+- Asymmetric balance
+- Pure abstraction
+
+## Technologies Used
+
+- **HTML5** — Minimal structure
+- **CSS3** — Grid layout, positioning, exact color values
+
+## Getting Started
+
 1. Clone the repository:
-   \\ash
+   ```bash
    git clone https://github.com/Krrish41/Mondrian-Project.git
    cd Mondrian-Project
-   \2. Follow standard setup instructions for a HTML project.
+   ```
 
-## Usage
-Explore the source code to understand the internal workings and run the project locally.
+2. Open `index.html` in any modern web browser
 
-## Built With
-- **HTML** - Primary language used.
+No build tools or dependencies required — it's a static site.
 
-## Contributing
-Contributions are always welcome! Feel free to open an issue or submit a PR.
+## License
 
-## License & Credits
-Open source. Check the repository for the exact LICENSE file if available.
-
-## Support & Contact
-Contact the maintainer at krrish4173@gmail.com.
+This project is open source and available under the MIT License.
