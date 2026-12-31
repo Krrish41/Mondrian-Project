@@ -1,0 +1,11 @@
+{
+  "name": "mondrian-project",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Mondrian's Composition No. III as a painting whose lines can be pulled",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

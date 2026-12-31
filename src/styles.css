@@ -1,0 +1,189 @@
+@font-face {
+  font-family: "Jost";
+  src: url("../assets/fonts/jost.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --linen: #d8ccb6;
+  --ink: #171412;
+  --edge: clamp(1rem, 3vh, 2rem);
+  --side: min(100svh - 2 * var(--edge), 63vw);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--linen);
+  color: var(--ink);
+  font: 450 1.125rem/1.45 "Jost", "Century Gothic", sans-serif;
+}
+
+#picture {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+main {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: clamp(1.5rem, 4vw, 5rem);
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding: var(--edge);
+}
+
+.container {
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: var(--side);
+  height: var(--side);
+}
+
+.area {
+  position: absolute;
+  left: calc(var(--l) / 7.48 * 1%);
+  top: calc(var(--t) / 7.48 * 1%);
+  width: calc((var(--r) - var(--l)) / 7.48 * 1%);
+  height: calc((var(--b) - var(--t)) / 7.48 * 1%);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--paint);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The line itself is thin. The place to grab it is wider. */
+.line {
+  --reach: 1.75rem;
+  position: absolute;
+  left: calc(var(--from) / 7.48 * 1%);
+  top: calc(var(--at) / 7.48 * 1% - var(--reach) / 2);
+  width: calc((var(--to) - var(--from)) / 7.48 * 1%);
+  height: var(--reach);
+  cursor: row-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.line.upright {
+  left: calc(var(--at) / 7.48 * 1% - var(--reach) / 2);
+  top: calc(var(--from) / 7.48 * 1%);
+  width: var(--reach);
+  height: calc((var(--to) - var(--from)) / 7.48 * 1%);
+  cursor: col-resize;
+}
+
+.line::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - var(--side) * var(--thick) / 1496) 0;
+  background: #0d0c0c;
+}
+
+.line.upright::before { inset: 0 calc(50% - var(--side) * var(--thick) / 1496); }
+
+/* With WebGL the canvas behind them shows the paint, and these parts only take the hands. */
+.drawn .area { background: none; }
+.drawn .line::before { background: none; }
+
+.area:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--ink);
+  outline-offset: -8px;
+  box-shadow: inset 0 0 0 8px #fff;
+}
+
+.line:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; box-shadow: 0 0 0 6px #fff; }
+
+.words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  max-width: 27rem;
+}
+
+h1 {
+  margin: 0 0 auto;
+  font-size: clamp(4rem, min(11.5vw, 21vh), 12.5rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+}
+
+.words p { max-width: 34ch; margin: 1.5rem 0 0; text-wrap: pretty; }
+.words cite { font-style: normal; font-weight: 650; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin: 1.5rem 0;
+}
+
+.actions button {
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font: 700 1.0625rem/1 "Jost", "Century Gothic", sans-serif;
+  cursor: pointer;
+}
+
+.actions button:first-child { background: var(--ink); color: #fff; }
+.actions button:nth-child(n):hover { border-color: #b51d12; background: #b51d12; color: #fff; }
+.actions button:active { translate: 0 2px; }
+.actions :focus-visible, footer :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+footer { font-size: 1rem; }
+footer a { display: inline-block; padding-block: 0.6rem; color: inherit; text-underline-offset: 0.2em; }
+
+.unseen {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (hover: none) {
+  .line { --reach: 2.75rem; }
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  :root {
+    --edge: 1rem;
+    --side: min(100vw - 2 * var(--edge), 100svh - 21.5rem);
+  }
+
+  main { flex-direction: column; gap: 1.25rem; justify-content: start; }
+  .words { width: 100%; max-width: none; }
+  footer { margin-top: auto; }
+  h1 { margin: 0; font-size: clamp(2.75rem, 15vw, 7rem); }
+  h1 br { display: none; }
+  .words p { margin-top: 0.75rem; max-width: 46ch; }
+  .actions { margin: 1rem 0 0.5rem; }
+  .actions button { flex: 1 0 auto; padding: 0 0.875rem; }
+}
+
+@media (max-height: 34rem) and (min-aspect-ratio: 1 / 1) {
+  h1 br { display: none; }
+  h1 { font-size: 2.75rem; line-height: 0.95; }
+  .words { max-width: 30rem; font-size: 1rem; }
+  .words p { margin-top: 0.5rem; max-width: none; }
+  .actions { margin: 0.75rem 0 0.25rem; }
+  .actions button { min-height: 2.75rem; padding: 0 0.875rem; font-size: 1rem; }
+}
