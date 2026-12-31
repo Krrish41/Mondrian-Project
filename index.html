@@ -5,20 +5,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mondrian Project</title>
+  <meta name="description" content="Mondrian's Composition No. III from 1929, drawn with CSS Grid.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E72F24'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='20' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
   <style>
     body{
       display:flex;
+      flex-direction:column;
+      gap:12px;
       justify-content: center;
-      height:100vh;
+      min-height:100vh;
       align-items:center;
       margin:0;
     }
     .container{
+      /* The picture was drawn 748px wide. One unit is one of these pixels, scaled to the screen. */
+      --unit: calc(min(748px, 94vw, 88vh) / 748);
       display:grid;
-      grid-template-columns:320px 198px 153px 50px;
-      grid-template-rows: 414px 130px 155px 20px;
+      grid-template-columns:calc(320 * var(--unit)) calc(198 * var(--unit)) calc(153 * var(--unit)) calc(50 * var(--unit));
+      grid-template-rows: calc(414 * var(--unit)) calc(130 * var(--unit)) calc(155 * var(--unit)) calc(20 * var(--unit));
       background-color: #000;
-      gap:9px;
+      gap:calc(9 * var(--unit));
     }
     .red-box{
       background-color: #E72F24;
@@ -40,7 +46,7 @@
     }
     .blue-box{
       background-color: #004592;
-      border-bottom:10px solid black;
+      border-bottom:calc(10 * var(--unit)) solid black;
     }
     .white-box4{
       background-color:#F0F1EC;
@@ -55,11 +61,15 @@
     .black-box{
       background-color:#232629;
     }
+    footer, footer a{
+      color:#444;
+      font:14px sans-serif;
+    }
   </style>
 </head>
 
 <body>
-  <div class="container">
+  <div class="container" role="img" aria-label="Mondrian's Composition No. III: a large red square, small blue, yellow and black areas, white areas and black lines">
     <div class="red-box"></div>
     <div class="white-box1"></div>
 
@@ -73,6 +83,7 @@
     <div class="yellow-box"></div>
     <div class="black-box"></div>
   </div>
+  <footer>Mondrian Project, <a href="https://github.com/Krrish41/Mondrian-Project">code on GitHub</a></footer>
 </body>
 
 </html>
