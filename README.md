@@ -1,44 +1,23 @@
 # Mondrian Project
 
-A CSS recreation of Piet Mondrian's "Composition with Red, Blue, and Yellow" — the iconic painting that sold for $50.3 million.
+Piet Mondrian's painting "Composition No. III, with Red, Blue, Yellow and Black" from 1929, drawn with CSS Grid. No picture file is used.
 
-**Live Demo:** [https://krrish41.github.io/Mondrian-Project/](https://krrish41.github.io/Mondrian-Project/)
+Open it: https://krrish41.github.io/Mondrian-Project/
 
-## About
+![Red, blue, yellow and black areas between black lines](.github/screenshot.png)
 
-This project recreates Mondrian's famous abstract geometric painting using pure HTML and CSS. It demonstrates:
+The original was sold at Christie's in New York in May 2015 for [50.6 million dollars](https://news.artnet.com/market/record-50-6-million-mondrian-leads-christiee280s-impressionist-modern-sale-298680).
 
-- CSS Grid for precise layout control
-- Absolute positioning for overlapping elements
-- Color matching to the original artwork
-- Responsive scaling
+The black lines are the gaps of the grid, the areas are its cells. All lengths are shares of the original 748 pixels, so the picture fits any screen. Colors and proportions were matched by eye.
 
-## The Original
+## Run it
 
-"Composition with Red, Blue, and Yellow" (1930) by Piet Mondrian is a seminal work of De Stijl / Neoplasticism, characterized by:
+```bash
+git clone https://github.com/Krrish41/Mondrian-Project.git
+```
 
-- Black grid lines
-- Primary colors (red, blue, yellow) plus white
-- Asymmetric balance
-- Pure abstraction
-
-## Technologies Used
-
-- **HTML5** — Minimal structure
-- **CSS3** — Grid layout, positioning, exact color values
-
-## Getting Started
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Krrish41/Mondrian-Project.git
-   cd Mondrian-Project
-   ```
-
-2. Open `index.html` in any modern web browser
-
-No build tools or dependencies required — it's a static site.
+Open `index.html` in a browser.
 
 ## License
 
-This project is open source and available under the MIT License.
+My code is under the [MIT License](LICENSE).
