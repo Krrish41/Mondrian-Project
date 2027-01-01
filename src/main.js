@@ -1,4 +1,4 @@
-import { areasOf, COLORS, compose, createSpring, isUpright, limitsOf, LINES, moveLine, moveSpring, nextColor, ORIGINAL, reachOf, SIZE } from "./composition.js";
+import { areasOf, COLORS, compose, createSpring, isUpright, limitsOf, LINES, moveLine, moveSpring, nextColor, ORIGINAL, reachOf, roomOf, SIZE } from "./composition.js";
 import { createPicture } from "./picture.js";
 
 const container = document.querySelector(".container");
@@ -19,11 +19,14 @@ function update() {
   });
   LINES.forEach((name, i) => {
     const [from, to] = reachOf(name, lines);
+    const [before, after] = roomOf(name, lines);
     const [least, most] = limitsOf(name, lines);
     const handle = lineHandles[i];
     handle.style.setProperty("--at", lines[name]);
     handle.style.setProperty("--from", from);
     handle.style.setProperty("--to", to);
+    handle.style.setProperty("--before", before);
+    handle.style.setProperty("--after", after);
     handle.ariaValueMin = String(Math.round((least / SIZE) * 100));
     handle.ariaValueMax = String(Math.round((most / SIZE) * 100));
     handle.ariaValueNow = String(Math.round((lines[name] / SIZE) * 100));

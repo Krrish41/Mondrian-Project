@@ -41,6 +41,18 @@ export function reachOf(name, { c, d, f }) {
   return { a: [0, SIZE], b: [f, SIZE], c: [d, SIZE], d: [0, SIZE], e: [c, SIZE], f: [0, c] }[name];
 }
 
+// How much room the narrowest areas on both sides of a line have
+export function roomOf(name, { a, b, c, d, e, f }) {
+  return {
+    a: [a, b - a],
+    b: [b - a, c - b],
+    c: [c - b, SIZE - c],
+    d: [d, Math.min(e, f) - d],
+    e: [e - d, SIZE - e],
+    f: [f - d, SIZE - f],
+  }[name];
+}
+
 export function limitsOf(name, { a, b, c, d, e, f }) {
   return {
     a: [GAP, b - GAP],

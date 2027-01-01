@@ -61,14 +61,17 @@ main {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* The line itself is thin. The place to grab it is wider. */
+/* The line itself is thin. The place to grab it is wider, but takes at most a third of the area beside it. */
 .line {
   --reach: 1.75rem;
+  --half: calc(var(--side) * var(--thick) / 1496);
+  --grip-before: max(var(--half), min(var(--reach) / 2, var(--side) * var(--before) / 2244));
+  --grip-after: max(var(--half), min(var(--reach) / 2, var(--side) * var(--after) / 2244));
   position: absolute;
   left: calc(var(--from) / 7.48 * 1%);
-  top: calc(var(--at) / 7.48 * 1% - var(--reach) / 2);
+  top: calc(var(--at) / 7.48 * 1% - var(--grip-before));
   width: calc((var(--to) - var(--from)) / 7.48 * 1%);
-  height: var(--reach);
+  height: calc(var(--grip-before) + var(--grip-after));
   cursor: row-resize;
   touch-action: none;
   user-select: none;
@@ -76,9 +79,9 @@ main {
 }
 
 .line.upright {
-  left: calc(var(--at) / 7.48 * 1% - var(--reach) / 2);
+  left: calc(var(--at) / 7.48 * 1% - var(--grip-before));
   top: calc(var(--from) / 7.48 * 1%);
-  width: var(--reach);
+  width: calc(var(--grip-before) + var(--grip-after));
   height: calc((var(--to) - var(--from)) / 7.48 * 1%);
   cursor: col-resize;
 }
@@ -86,11 +89,11 @@ main {
 .line::before {
   content: "";
   position: absolute;
-  inset: calc(50% - var(--side) * var(--thick) / 1496) 0;
+  inset: calc(var(--grip-before) - var(--half)) 0 calc(var(--grip-after) - var(--half));
   background: #0d0c0c;
 }
 
-.line.upright::before { inset: 0 calc(50% - var(--side) * var(--thick) / 1496); }
+.line.upright::before { inset: 0 calc(var(--grip-after) - var(--half)) 0 calc(var(--grip-before) - var(--half)); }
 
 /* With WebGL the canvas behind them shows the paint, and these parts only take the hands. */
 .drawn .area { background: none; }

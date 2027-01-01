@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { areasOf, COLORS, compose, createSpring, limitsOf, LINES, moveLine, moveSpring, nextColor, ORIGINAL, reachOf, SIZE } from "../src/composition.js";
+import { areasOf, COLORS, compose, createSpring, limitsOf, LINES, moveLine, moveSpring, nextColor, ORIGINAL, reachOf, roomOf, SIZE } from "../src/composition.js";
 
 const sum = (numbers) => numbers.reduce((total, number) => total + number, 0);
 
@@ -28,6 +28,16 @@ test("any order of pulls leaves nine areas", () => {
   for (let i = 0; i < 3000; i += 1) {
     lines = moveLine(lines, LINES[Math.floor(Math.random() * 6)], Math.random() * 1000 - 126);
     assertFits(lines);
+  }
+});
+
+test("the room beside a line is that of the narrowest area there", () => {
+  for (const lines of [ORIGINAL.lines, ...Array.from({ length: 200 }, () => compose().lines)]) {
+    for (const name of LINES) {
+      const [start, end] = name < "d" ? [0, 2] : [1, 3];
+      const sizes = (side) => areasOf(lines).filter((area) => area[side] === lines[name]).map((area) => area[end] - area[start]);
+      assert.deepEqual(roomOf(name, lines), [Math.min(...sizes(end)), Math.min(...sizes(start))], name);
+    }
   }
 });
 
