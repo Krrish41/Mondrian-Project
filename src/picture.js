@@ -9,10 +9,11 @@ function drawsOnProcessor(gl) {
   return /swiftshader|llvmpipe|softpipe|basic render|software/i.test(name);
 }
 
-export function createPicture(canvas) {
+export async function createPicture(canvas) {
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
   if (!gl || drawsOnProcessor(gl)) throw new Error("no WebGL with a graphics card");
 
+  const parallel = gl.getExtension("KHR_parallel_shader_compile");
   const program = gl.createProgram();
   const shaders = [[gl.VERTEX_SHADER, WHOLE], [gl.FRAGMENT_SHADER, PAINTING]].map(([kind, source]) => {
     const shader = gl.createShader(kind);
@@ -22,6 +23,8 @@ export function createPicture(canvas) {
     return shader;
   });
   gl.linkProgram(program);
+  // The graphics card needs about a second for the program. Asking for the result any earlier would hold the whole page.
+  while (parallel && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) await new Promise((done) => { setTimeout(done, 10); });
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     throw new Error([gl.getProgramInfoLog(program), ...shaders.map((shader) => gl.getShaderInfoLog(shader))].join(" "));
   }
@@ -57,7 +60,7 @@ export function createPicture(canvas) {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
-  // Reading a pixel waits until the picture is finished. The first one also prepares everything.
+  // Reading a pixel waits until the picture is finished. The first one still prepares something.
   function isTooSlow(view) {
     const pixel = new Uint8Array(4);
     const times = [0, 1, 2, 3].map(() => {

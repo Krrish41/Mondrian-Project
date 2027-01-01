@@ -111,9 +111,9 @@ document.querySelector("#back").addEventListener("click", () => {
   message.textContent = "The composition of 1929 is back";
 });
 
-function createScene() {
+async function createScene() {
   const canvas = document.querySelector("#picture");
-  const picture = createPicture(canvas);
+  const picture = await createPicture(canvas);
   const springs = LINES.map((name) => createSpring(lines[name]));
   const holds = LINES.map(() => SIZE / 2);
   const paint = colors.map((color) => toNumbers(COLORS[color]));
@@ -199,7 +199,7 @@ function createScene() {
 
   measure();
   if (picture.isTooSlow(view())) throw new Error("this computer draws it too slowly");
-  document.body.classList.add("drawn");
+  document.documentElement.classList.replace("sketched", "drawn");
   addEventListener("resize", wake);
   addEventListener("scroll", wake, { passive: true });
   addEventListener("pointermove", (event) => {
@@ -209,7 +209,7 @@ function createScene() {
     wake();
   });
   canvas.addEventListener("webglcontextlost", () => {
-    document.body.classList.remove("drawn");
+    document.documentElement.classList.remove("drawn");
     canvas.remove();
     scene = null;
   });
@@ -242,9 +242,10 @@ function ease(t) {
 
 update();
 try {
-  scene = createScene();
+  scene = await createScene();
 } catch (error) {
   // The areas and lines of the page itself stay, and everything can be pulled and repainted.
+  document.documentElement.classList.remove("sketched");
   document.querySelector("#picture").remove();
   console.info("Mondrian Project without oil paint:", error.message);
 }
